@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Explorer - Game Psikologi Interaktif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mind Explorer</h1>
+            <p class="tagline">Jelajahi Dunia Psikologi Melalui Game Interaktif</p>
+        </header>
+        
+        <div class="game-container">
+            <!-- Menu Utama -->
+            <section id="main-menu" class="game-section active">
+                <h2>Selamat Datang di Mind Explorer!</h2>
+                <p>Pilih permainan psikologi yang ingin Anda coba:</p>
+                
+                <div class="game-grid">
+                    <div class="game-card" onclick="startGame('personality')">
+                        <h3>🧠 Uji Kepribadian</h3>
+                        <p>Temukan tipe kepribadian Anda berdasarkan teori Myers-Briggs</p>
+                        <button class="btn">Mulai</button>
+                    </div>
+                    
+                    <div class="game-card" onclick="startGame('stress')">
+                        <h3>😌 Manajemen Stres</h3>
+                        <p>Pelajari cara mengelola stres dengan teknik psikologis</p>
+                        <button class="btn">Mulai</button>
+                    </div>
+                    
+                    <div class="game-card" onclick="startGame('memory')">
+                        <h3>🎯 Tes Memori & Pola</h3>
+                        <p>Uji kemampuan memori dan pengenalan pola dengan berbagai tantangan</p>
+                        <button class="btn">Mulai</button>
+                    </div>
+                    
+                    <div class="game-card" onclick="startGame('emotion')">
+                        <h3>😊 Pengenalan Emosi</h3>
+                        <p>Belajar mengenali dan memahami berbagai ekspresi emosi</p>
+                        <button class="btn">Mulai</button>
+                    </div>
+                    
+                    <div class="game-card" onclick="startGame('perception')">
+                        <h3>👁️ Tes Persepsi Visual</h3>
+                        <p>Uji ketajaman visual dan kemampuan persepsi Anda</p>
+                        <button class="btn">Mulai</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Game Kepribadian -->
+            <section id="personality-game" class="game-section">
+                <h2>🧠 Uji Kepribadian</h2>
+                <p>Temukan tipe kepribadian Anda berdasarkan teori Myers-Briggs</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="personality-progress"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="personality-question">Pertanyaan akan muncul di sini</h3>
+                    <div class="options-container" id="personality-options">
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('main-menu')">Kembali</button>
+                    <button class="btn" id="personality-next" onclick="nextPersonalityQuestion()">Lanjut</button>
+                </div>
+            </section>
+            
+            <!-- Game Manajemen Stres -->
+            <section id="stress-game" class="game-section">
+                <h2>😌 Manajemen Stres</h2>
+                <p>Pelajari cara mengelola stres dengan teknik psikologis</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="stress-progress"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="stress-question">Situasi akan muncul di sini</h3>
+                    <div class="options-container" id="stress-options">
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('main-menu')">Kembali</button>
+                    <button class="btn" id="stress-next" onclick="nextStressQuestion()">Lanjut</button>
+                </div>
+            </section>
+            
+            <!-- Game Tes Memori -->
+            <section id="memory-game" class="game-section">
+                <h2>🎯 Tes Memori & Pengenalan Pola</h2>
+                <p>Uji kemampuan memori dan pengenalan pola dengan berbagai tantangan</p>
+                
+                <div class="game-info">
+                    <div>Level: <span id="memory-level">1</span></div>
+                    <div>Skor: <span id="memory-score">0</span></div>
+                </div>
+
+                <div class="level-info" id="memory-level-info">
+                    <!-- Info level akan diisi oleh JavaScript -->
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="memory-instruction">Instruksi akan muncul di sini</h3>
+                    <div id="memory-sequence" class="memory-sequence">
+                        <!-- Urutan akan diisi oleh JavaScript -->
+                    </div>
+                    <div class="options-container" id="memory-options">
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('main-menu')">Kembali</button>
+                    <button class="btn" id="memory-start" onclick="startMemoryGame()">Mulai</button>
+                </div>
+            </section>
+            
+            <!-- Game Pengenalan Emosi -->
+            <section id="emotion-game" class="game-section">
+                <h2>😊 Pengenalan Emosi</h2>
+                <p>Belajar mengenali dan memahami berbagai ekspresi emosi</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="emotion-progress"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="emotion-question">Emosi apa yang ditunjukkan oleh gambar ini?</h3>
+                    <div id="emotion-image" class="emotion-image">
+                        <!-- Gambar akan diisi oleh JavaScript -->
+                    </div>
+                    <div class="options-container" id="emotion-options">
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('main-menu')">Kembali</button>
+                    <button class="btn" id="emotion-next" onclick="nextEmotionQuestion()">Lanjut</button>
+                </div>
+            </section>
+
+            <!-- Game Persepsi Visual -->
+            <section id="perception-game" class="game-section">
+                <h2>👁️ Tes Persepsi Visual</h2>
+                <p>Uji ketajaman visual dan kemampuan persepsi Anda</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="perception-progress"></div>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="perception-question">Pertanyaan akan muncul di sini</h3>
+                    <div id="perception-image" class="perception-image">
+                        <!-- Gambar akan diisi oleh JavaScript -->
+                    </div>
+                    <div class="options-container" id="perception-options">
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('main-menu')">Kembali</button>
+                    <button class="btn" id="perception-next" onclick="nextPerceptionQuestion()">Lanjut</button>
+                </div>
+            </section>
+            
+            <!-- Hasil Game -->
+            <section id="result-section" class="game-section">
+                <div class="result-container">
+                    <h2 class="result-title" id="result-title">Hasil Tes Anda</h2>
+                    <div id="result-content">
+                        <!-- Hasil akan diisi oleh JavaScript -->
+                    </div>
+                    <button class="btn" onclick="showSection('main-menu')">Kembali ke Menu Utama</button>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Mind Explorer - Game Psikologi Interaktif &copy; 2023 - Tugas Kelompok Metamodel</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
